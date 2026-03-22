@@ -4,13 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0d1f38">
-    <meta name="application-name" content="Musicall">
-    <meta name="apple-mobile-web-app-title" content="Musicall">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="icon.svg">
     <title>Musicall</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
@@ -26,6 +20,45 @@
             --accent-2: #99ddff;
             --accent-3: #2d6dff;
             --shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        body[data-theme="sunset"] {
+            --bg: #2b1020;
+            --panel: rgba(58, 20, 42, 0.8);
+            --panel-strong: rgba(83, 29, 57, 0.92);
+            --line: rgba(255, 183, 123, 0.2);
+            --text: #fff4ec;
+            --muted: #f0bea7;
+            --accent: #ff9d6c;
+            --accent-2: #ffd29d;
+            --accent-3: #ff5c8a;
+            --shadow: 0 24px 60px rgba(27, 5, 18, 0.42);
+        }
+
+        body[data-theme="forest"] {
+            --bg: #071710;
+            --panel: rgba(10, 34, 24, 0.82);
+            --panel-strong: rgba(13, 48, 34, 0.95);
+            --line: rgba(134, 233, 182, 0.18);
+            --text: #effff5;
+            --muted: #a3d8ba;
+            --accent: #57d48c;
+            --accent-2: #9ef0b9;
+            --accent-3: #1fae66;
+            --shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
+        }
+
+        body[data-theme="aurora"] {
+            --bg: #101226;
+            --panel: rgba(22, 28, 64, 0.82);
+            --panel-strong: rgba(29, 36, 84, 0.95);
+            --line: rgba(152, 164, 255, 0.18);
+            --text: #f3f4ff;
+            --muted: #b7bdf5;
+            --accent: #8ca2ff;
+            --accent-2: #b9c7ff;
+            --accent-3: #54d4ff;
+            --shadow: 0 24px 60px rgba(4, 8, 26, 0.46);
         }
 
         * {
@@ -45,6 +78,27 @@
                 radial-gradient(circle at bottom right, rgba(45, 109, 255, 0.2), transparent 24%),
                 linear-gradient(145deg, #020915, #07111f 45%, #10294b);
             overflow-x: hidden;
+        }
+
+        body[data-theme="sunset"] {
+            background:
+                radial-gradient(circle at top left, rgba(255, 157, 108, 0.24), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(255, 92, 138, 0.2), transparent 24%),
+                linear-gradient(145deg, #1d0813, #2b1020 45%, #5a1d39);
+        }
+
+        body[data-theme="forest"] {
+            background:
+                radial-gradient(circle at top left, rgba(87, 212, 140, 0.22), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(31, 174, 102, 0.18), transparent 24%),
+                linear-gradient(145deg, #02110b, #071710 45%, #13442f);
+        }
+
+        body[data-theme="aurora"] {
+            background:
+                radial-gradient(circle at top left, rgba(140, 162, 255, 0.24), transparent 30%),
+                radial-gradient(circle at bottom right, rgba(84, 212, 255, 0.18), transparent 24%),
+                linear-gradient(145deg, #060918, #101226 45%, #28356f);
         }
 
         body::before,
@@ -129,6 +183,24 @@
             flex-wrap: wrap;
         }
 
+        .top-nav-tools {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        .theme-select {
+            padding: 11px 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            font: inherit;
+            font-weight: 700;
+        }
+
         .page-tab {
             padding: 11px 16px;
             border-radius: 999px;
@@ -178,7 +250,6 @@
             border-radius: 22px;
             background:
                 radial-gradient(circle at 30% 30%, rgba(232, 248, 255, 0.92), transparent 26%),
-                radial-gradient(circle at 30% 30%, rgba(232, 248, 255, 0.92), transparent 26%),
                 linear-gradient(145deg, rgba(153, 221, 255, 0.98), rgba(91, 188, 255, 0.9) 55%, rgba(45, 109, 255, 0.96));
             box-shadow: 0 14px 32px rgba(45, 109, 255, 0.28);
             overflow: hidden;
@@ -191,12 +262,12 @@
             height: 36px;
             right: 19px;
             top: 13px;
-            background: rgba(42, 23, 4, 0.96);
+            background: rgba(9, 22, 42, 0.96);
             border-radius: 10px;
             box-shadow:
-                -18px 10px 0 -4px rgba(42, 23, 4, 0.96),
-                -10px 37px 0 2px rgba(42, 23, 4, 0.96),
-                10px 31px 0 2px rgba(42, 23, 4, 0.96);
+                -18px 10px 0 -4px rgba(9, 22, 42, 0.96),
+                -10px 37px 0 2px rgba(9, 22, 42, 0.96),
+                10px 31px 0 2px rgba(9, 22, 42, 0.96);
             transform: rotate(10deg);
         }
 
@@ -205,7 +276,7 @@
             position: absolute;
             inset: 10px;
             border-radius: 18px;
-            border: 1px solid rgba(255, 246, 223, 0.2);
+            border: 1px solid rgba(231, 247, 255, 0.22);
         }
 
         .brand-copy {
@@ -265,7 +336,12 @@
             display: grid;
             grid-template-columns: 280px 1fr;
             gap: 22px;
-            align-items: center;
+            align-items: start;
+        }
+
+        .cover-stack {
+            display: grid;
+            gap: 18px;
         }
 
         .cover-art {
@@ -290,7 +366,7 @@
             position: absolute;
             inset: 14px;
             border-radius: 24px;
-            border: 1px solid rgba(255, 246, 223, 0.16);
+            border: 1px solid rgba(231, 247, 255, 0.18);
             pointer-events: none;
         }
 
@@ -908,7 +984,7 @@
             padding: 14px 16px;
             border-radius: 14px;
             border: 1px solid rgba(255, 255, 255, 0.12);
-            background: rgba(12, 8, 3, 0.55);
+            background: rgba(9, 20, 38, 0.62);
             color: var(--text);
             outline: none;
             transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease;
@@ -921,7 +997,7 @@
         }
 
         .search-input::placeholder {
-            color: rgba(208, 185, 143, 0.8);
+            color: rgba(155, 184, 215, 0.82);
         }
 
         .search-submit {
@@ -1025,6 +1101,35 @@
             background: transparent;
             border: 1px solid rgba(255, 255, 255, 0.12);
             color: var(--text);
+        }
+
+        .device-dropzone {
+            display: grid;
+            gap: 8px;
+            place-items: center;
+            min-height: 120px;
+            padding: 18px;
+            border-radius: 20px;
+            border: 1px dashed rgba(91, 188, 255, 0.34);
+            background: rgba(255, 255, 255, 0.04);
+            text-align: center;
+            transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+        }
+
+        .device-dropzone.active {
+            border-color: rgba(153, 221, 255, 0.72);
+            background: rgba(91, 188, 255, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .device-dropzone strong {
+            font-size: 1rem;
+        }
+
+        .device-dropzone span {
+            color: var(--muted);
+            line-height: 1.5;
+            max-width: 44ch;
         }
 
         .hint {
@@ -1292,6 +1397,10 @@
                 align-items: stretch;
             }
 
+            .top-nav-tools {
+                justify-content: stretch;
+            }
+
             .search-form {
                 grid-template-columns: 1fr;
             }
@@ -1329,7 +1438,16 @@
                     <button class="page-tab" type="button" data-page-target="library" aria-selected="false">Library</button>
                     <button class="page-tab" type="button" data-page-target="downloads" aria-selected="false">Downloads</button>
                 </div>
-                <div class="badge">Navigate Musicall</div>
+                <div class="top-nav-tools">
+                    <label class="sr-only" for="themeSelect">Choose theme</label>
+                    <select class="theme-select" id="themeSelect">
+                        <option value="bluewave">Blue Wave</option>
+                        <option value="sunset">Sunset Glow</option>
+                        <option value="forest">Forest Pulse</option>
+                        <option value="aurora">Aurora Night</option>
+                    </select>
+                    <div class="badge" id="themeBadge">Theme: Blue Wave</div>
+                </div>
             </div>
 
             <section class="page active" data-page="player">
@@ -1350,18 +1468,54 @@
             </div>
 
             <div class="cover-card">
-                <div class="cover-art" aria-hidden="true">
-                    <div class="record-disc">
-                        <div class="album-art-label" id="albumArtLabel">
-                            <img class="album-art-image" id="albumArtImage" alt="Current album art">
-                            <div class="album-art-fallback" id="albumArtFallback">MC</div>
+                <div class="cover-stack">
+                    <div class="cover-art" aria-hidden="true">
+                        <div class="record-disc">
+                            <div class="album-art-label" id="albumArtLabel">
+                                <img class="album-art-image" id="albumArtImage" alt="Current album art">
+                                <div class="album-art-fallback" id="albumArtFallback">MC</div>
+                            </div>
+                        </div>
+                        <div class="spin-glow"></div>
+                        <div class="motion-orbit"></div>
+                        <div class="pulse-ring"></div>
+                        <div class="tonearm"></div>
+                    </div>
+
+                    <div class="progress-block">
+                        <div class="progress-row">
+                            <strong>Playback</strong>
+                            <span id="playState">Paused</span>
+                        </div>
+                        <label class="sr-only" for="seekBar">Seek through the current track</label>
+                        <input id="seekBar" type="range" min="0" max="100" value="0">
+                        <div class="time-row">
+                            <span id="currentTime">0:00</span>
+                            <span id="remainingTime">-0:00</span>
                         </div>
                     </div>
-                    <div class="spin-glow"></div>
-                    <div class="motion-orbit"></div>
-                    <div class="pulse-ring"></div>
-                    <div class="tonearm"></div>
+
+                    <div class="controls">
+                        <div class="cluster transport">
+                            <button class="icon-btn toggle" id="shuffleBtn" type="button" aria-label="Toggle shuffle"><span class="btn-symbol" aria-hidden="true">&#x21C4;</span></button>
+                            <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous track"><span class="btn-symbol" aria-hidden="true">&#x23EE;</span></button>
+                            <button class="play-btn" id="playBtn" type="button" aria-label="Play"><span class="btn-symbol" aria-hidden="true">&#x25B6;</span></button>
+                            <button class="icon-btn" id="nextBtn" type="button" aria-label="Next track"><span class="btn-symbol" aria-hidden="true">&#x23ED;</span></button>
+                            <button class="icon-btn toggle" id="repeatBtn" type="button" aria-label="Toggle repeat"><span class="btn-symbol" aria-hidden="true">&#x21BB;</span></button>
+                        </div>
+                        <div class="cluster" style="flex: 1 1 220px;">
+                            <div style="width: 100%;">
+                                <div class="volume-row">
+                                    <span>Volume</span>
+                                    <span id="volumeValue">80%</span>
+                                </div>
+                                <label class="sr-only" for="volumeBar">Adjust volume</label>
+                                <input id="volumeBar" type="range" min="0" max="100" value="80">
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
                 <div class="cover-meta">
                     <h2 id="trackTitle">Waiting for your first song</h2>
                     <p class="artist" id="trackArtist">Add MP3, WAV, or OGG files to begin.</p>
@@ -1375,46 +1529,19 @@
                 </div>
             </div>
 
-            <div class="progress-block">
-                <div class="progress-row">
-                    <strong>Playback</strong>
-                    <span id="playState">Paused</span>
-                </div>
-                <label class="sr-only" for="seekBar">Seek through the current track</label>
-                <input id="seekBar" type="range" min="0" max="100" value="0">
-                <div class="time-row">
-                    <span id="currentTime">0:00</span>
-                    <span id="remainingTime">-0:00</span>
-                </div>
-            </div>
-
-            <div class="controls">
-                <div class="cluster transport">
-                    <button class="icon-btn toggle" id="shuffleBtn" type="button" aria-label="Toggle shuffle"><span class="btn-symbol" aria-hidden="true">&#x21C4;</span></button>
-                    <button class="icon-btn" id="prevBtn" type="button" aria-label="Previous track"><span class="btn-symbol" aria-hidden="true">&#x23EE;</span></button>
-                    <button class="play-btn" id="playBtn" type="button" aria-label="Play"><span class="btn-symbol" aria-hidden="true">&#x25B6;</span></button>
-                    <button class="icon-btn" id="nextBtn" type="button" aria-label="Next track"><span class="btn-symbol" aria-hidden="true">&#x23ED;</span></button>
-                    <button class="icon-btn toggle" id="repeatBtn" type="button" aria-label="Toggle repeat"><span class="btn-symbol" aria-hidden="true">&#x21BB;</span></button>
-                </div>
-                <div class="cluster" style="flex: 1 1 220px;">
-                    <div style="width: 100%;">
-                        <div class="volume-row">
-                            <span>Volume</span>
-                            <span id="volumeValue">80%</span>
-                        </div>
-                        <label class="sr-only" for="volumeBar">Adjust volume</label>
-                        <input id="volumeBar" type="range" min="0" max="100" value="80">
-                    </div>
-                </div>
-            </div>
-
             <div class="bottom-tools">
                 <div class="upload-row">
-                    <label class="upload-label" for="audioInput">Add Music</label>
+                    <label class="upload-label" for="audioInput">Add from Device</label>
                     <input id="audioInput" type="file" accept="audio/*" multiple hidden>
+                    <label class="ghost-btn" for="folderInput">Add Folder</label>
+                    <input id="folderInput" type="file" accept="audio/*" multiple webkitdirectory directory hidden>
                     <button class="ghost-btn" id="clearBtn" type="button">Clear Queue</button>
                 </div>
-                <p class="hint">Your files stay local in the browser. Nothing is uploaded anywhere.</p>
+                <button class="device-dropzone" id="deviceDropzone" type="button">
+                    <strong>Drop music here or tap to browse</strong>
+                    <span>On phones, this opens your Files or device picker. On desktop, you can also drag tracks or import a whole folder when supported.</span>
+                </button>
+                <p class="hint" id="deviceAccessStatus">Local files stay in your browser. Archive-based playlists can also be saved to Neon from the Library page.</p>
             </div>
             </section>
 
@@ -1482,6 +1609,30 @@
                         <p id="libraryCurrent">No track loaded yet. Start a song to see what is currently rolling on the phonograph.</p>
                     </article>
                 </div>
+
+                <section class="search-card" aria-labelledby="playlistVaultTitle">
+                    <div class="search-head">
+                        <div>
+                            <h3 class="search-title" id="playlistVaultTitle">Neon Playlist Vault</h3>
+                            <p class="hint">Save archive-backed tracks to your Neon Postgres database and reload them later from any session.</p>
+                        </div>
+                        <div class="badge">Neon Ready</div>
+                    </div>
+
+                    <div class="search-form">
+                        <label class="sr-only" for="playlistNameInput">Playlist name</label>
+                        <input class="search-input" id="playlistNameInput" type="text" placeholder="Late Night Archive Set" maxlength="80" autocomplete="off">
+                        <button class="search-submit" id="savePlaylistBtn" type="button">Save to Neon</button>
+                    </div>
+
+                    <div class="section-head">
+                        <p class="hint" style="margin: 0;">Local uploads are not sent to the database. Only archive tracks with a recoverable source are saved.</p>
+                        <button class="ghost-btn" id="refreshPlaylistsBtn" type="button">Refresh Saved</button>
+                    </div>
+
+                    <div class="search-status" id="playlistStatus">Add archive tracks from Discover, then save the queue into Neon.</div>
+                    <div class="results" id="savedPlaylists"></div>
+                </section>
             </section>
 
             <section class="page" data-page="downloads">
@@ -1524,6 +1675,7 @@
     <script>
         const audio = document.getElementById("audio");
         const audioInput = document.getElementById("audioInput");
+        const folderInput = document.getElementById("folderInput");
         const playlistEl = document.getElementById("playlist");
         const emptyStateEl = document.getElementById("emptyState");
         const coverArtEl = document.querySelector(".cover-art");
@@ -1549,6 +1701,8 @@
         const nextBtnEl = document.getElementById("nextBtn");
         const shuffleBtnEl = document.getElementById("shuffleBtn");
         const repeatBtnEl = document.getElementById("repeatBtn");
+        const themeSelectEl = document.getElementById("themeSelect");
+        const themeBadgeEl = document.getElementById("themeBadge");
         const clearBtnEl = document.getElementById("clearBtn");
         const searchFormEl = document.getElementById("searchForm");
         const searchInputEl = document.getElementById("searchInput");
@@ -1564,10 +1718,18 @@
         const libraryCountEl = document.getElementById("libraryCount");
         const libraryMotionEl = document.getElementById("libraryMotion");
         const libraryCurrentEl = document.getElementById("libraryCurrent");
+        const deviceDropzoneEl = document.getElementById("deviceDropzone");
+        const deviceAccessStatusEl = document.getElementById("deviceAccessStatus");
+        const playlistNameInputEl = document.getElementById("playlistNameInput");
+        const savePlaylistBtnEl = document.getElementById("savePlaylistBtn");
+        const refreshPlaylistsBtnEl = document.getElementById("refreshPlaylistsBtn");
+        const playlistStatusEl = document.getElementById("playlistStatus");
+        const savedPlaylistsEl = document.getElementById("savedPlaylists");
         const downloadListEl = document.getElementById("downloadList");
         const downloadsBadgeEl = document.getElementById("downloadsBadge");
         const downloadsEmptyEl = document.getElementById("downloadsEmpty");
         const toastStackEl = document.getElementById("toastStack");
+        const themeMetaEl = document.querySelector('meta[name="theme-color"]');
 
         const state = {
             tracks: [],
@@ -1576,8 +1738,29 @@
             isRepeat: false,
             searchResults: [],
             latestResults: [],
+            savedPlaylists: [],
             downloads: [],
-            activePage: "player"
+            activePage: "player",
+            theme: "bluewave"
+        };
+
+        const themes = {
+            bluewave: {
+                label: "Blue Wave",
+                metaColor: "#0d1f38"
+            },
+            sunset: {
+                label: "Sunset Glow",
+                metaColor: "#5a1d39"
+            },
+            forest: {
+                label: "Forest Pulse",
+                metaColor: "#13442f"
+            },
+            aurora: {
+                label: "Aurora Night",
+                metaColor: "#28356f"
+            }
         };
 
         const genrePresets = [
@@ -1743,6 +1926,28 @@
             latestStatusEl.textContent = message;
         }
 
+        function setPlaylistStatus(message) {
+            playlistStatusEl.textContent = message;
+        }
+
+        function setDeviceAccessStatus(message) {
+            deviceAccessStatusEl.textContent = message;
+        }
+
+        function applyTheme(themeName) {
+            const nextTheme = themes[themeName] ? themeName : "bluewave";
+            state.theme = nextTheme;
+            document.body.dataset.theme = nextTheme === "bluewave" ? "" : nextTheme;
+            themeSelectEl.value = nextTheme;
+            themeBadgeEl.textContent = `Theme: ${themes[nextTheme].label}`;
+
+            if (themeMetaEl) {
+                themeMetaEl.setAttribute("content", themes[nextTheme].metaColor);
+            }
+
+            localStorage.setItem("musicall-theme", nextTheme);
+        }
+
         function formatMegabytes(bytes) {
             if (!Number.isFinite(bytes) || bytes <= 0) {
                 return "0.00 MB";
@@ -1841,7 +2046,32 @@
             });
         }
 
-        function renderSearchResults() {
+        function renderSavedPlaylists() {
+            savedPlaylistsEl.innerHTML = "";
+
+            if (!state.savedPlaylists.length) {
+                return;
+            }
+
+            state.savedPlaylists.forEach((playlist) => {
+                const card = document.createElement("article");
+                card.className = "result-card";
+                card.innerHTML = `
+                    <div class="result-meta">
+                        <strong>${escapeHtml(playlist.name)}</strong>
+                        <p class="result-sub">${escapeHtml(`${playlist.track_count} track${playlist.track_count === 1 ? "" : "s"} saved to Neon`)}</p>
+                        <p class="result-sub">${escapeHtml(new Date(playlist.created_at).toLocaleString())}</p>
+                    </div>
+                    <div class="result-actions">
+                        <button class="mini-btn primary" type="button" data-playlist-id="${playlist.id}">Load Playlist</button>
+                    </div>
+                `;
+                savedPlaylistsEl.appendChild(card);
+            });
+        }
+
+        function legacyRenderSearchResults() {
+            return renderResultSet(searchResultsEl, state.searchResults, "search");
             searchResultsEl.innerHTML = "";
 
             if (!state.searchResults.length) {
@@ -1910,7 +2140,7 @@
             };
         }
 
-        async function importArchiveTrack(item) {
+        async function importArchiveTrack(item, options = {}) {
             const download = await fetchArchiveDownload(item);
             const response = await fetch(download.url);
 
@@ -1926,6 +2156,11 @@
             track.album = item.collection || "Internet Archive";
             track.artworkUrl = `https://archive.org/services/img/${encodeURIComponent(item.identifier)}`;
             track.artworkIsObjectUrl = false;
+            track.sourceType = "archive";
+            track.archiveIdentifier = item.identifier;
+            track.archiveTitle = item.title || track.name;
+            track.archiveCreator = item.creator || "Internet Archive";
+            track.archiveCollection = item.collection || "Internet Archive";
             state.tracks.push(track);
             updateQueueMeta();
             renderPlaylist();
@@ -1934,10 +2169,15 @@
                 loadTrack(0, false);
             }
 
-            setSearchStatus(`Added "${track.name}" to your player queue.`);
+            if (options.announce !== false) {
+                setSearchStatus(`Added "${track.name}" to your player queue.`);
+            }
+
+            return track;
         }
 
-        async function downloadArchiveTrack(item) {
+        async function legacyDownloadArchiveTrack(item) {
+            return downloadArchiveTrack(item);
             const download = await fetchArchiveDownload(item);
             const link = document.createElement("a");
             link.href = download.url;
@@ -2143,6 +2383,139 @@
             showToast(`Download finished: "${item.title}".`);
         }
 
+        async function apiFetch(url, options = {}) {
+            const response = await fetch(url, {
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                ...options
+            });
+            const data = await response.json().catch(() => ({}));
+
+            if (!response.ok) {
+                throw new Error(data.error || "The Neon request could not be completed.");
+            }
+
+            return data;
+        }
+
+        function getPersistableTracks() {
+            return state.tracks
+                .filter((track) => track.sourceType === "archive" && track.archiveIdentifier)
+                .map((track) => ({
+                    title: track.name,
+                    artist: track.artist,
+                    album: track.album,
+                    archiveIdentifier: track.archiveIdentifier,
+                    archiveTitle: track.archiveTitle || track.name,
+                    archiveCreator: track.archiveCreator || track.artist,
+                    archiveCollection: track.archiveCollection || track.album,
+                    artworkUrl: track.artworkUrl || ""
+                }));
+        }
+
+        async function fetchSavedPlaylists() {
+            refreshPlaylistsBtnEl.disabled = true;
+            setPlaylistStatus("Loading saved playlists from Neon...");
+
+            try {
+                const data = await apiFetch("/api/playlists");
+                state.savedPlaylists = data.playlists || [];
+                renderSavedPlaylists();
+                setPlaylistStatus(state.savedPlaylists.length
+                    ? `Loaded ${state.savedPlaylists.length} playlist${state.savedPlaylists.length === 1 ? "" : "s"} from Neon.`
+                    : "No Neon playlists yet. Save an archive queue to create your first one.");
+            } catch (error) {
+                state.savedPlaylists = [];
+                renderSavedPlaylists();
+                setPlaylistStatus(error.message || "Could not load Neon playlists.");
+            } finally {
+                refreshPlaylistsBtnEl.disabled = false;
+            }
+        }
+
+        async function savePlaylistToNeon() {
+            const tracks = getPersistableTracks();
+
+            if (!tracks.length) {
+                setPlaylistStatus("Nothing savable yet. Add one or more archive tracks from Discover first.");
+                return;
+            }
+
+            const playlistName = playlistNameInputEl.value.trim() || `Musicall Archive Mix ${new Date().toLocaleDateString()}`;
+            savePlaylistBtnEl.disabled = true;
+            setPlaylistStatus(`Saving "${playlistName}" to Neon...`);
+
+            try {
+                await apiFetch("/api/playlists", {
+                    method: "POST",
+                    body: JSON.stringify({
+                        name: playlistName,
+                        tracks
+                    })
+                });
+                playlistNameInputEl.value = "";
+                await fetchSavedPlaylists();
+                const skippedCount = state.tracks.length - tracks.length;
+                setPlaylistStatus(skippedCount > 0
+                    ? `Saved "${playlistName}" to Neon with ${tracks.length} archive track${tracks.length === 1 ? "" : "s"}. ${skippedCount} local track${skippedCount === 1 ? " was" : "s were"} kept out of the database.`
+                    : `Saved "${playlistName}" to Neon.`);
+                showToast(`Saved "${playlistName}" to Neon.`);
+            } catch (error) {
+                setPlaylistStatus(error.message || "Could not save the playlist.");
+            } finally {
+                savePlaylistBtnEl.disabled = false;
+            }
+        }
+
+        function resetQueue() {
+            state.tracks.forEach((track) => {
+                if (track.url) {
+                    URL.revokeObjectURL(track.url);
+                }
+
+                if (track.artworkUrl && track.artworkIsObjectUrl) {
+                    URL.revokeObjectURL(track.artworkUrl);
+                }
+            });
+
+            state.tracks = [];
+            state.currentIndex = -1;
+            audio.pause();
+            audio.removeAttribute("src");
+            audio.load();
+            updateTrackInfo(null);
+            updateQueueMeta();
+            renderPlaylist();
+            setPlayingVisuals(false);
+            setDeviceAccessStatus("Queue cleared. Tap Add from Device on phone, import a folder on desktop, or drag tracks into the drop area.");
+        }
+
+        async function loadPlaylistFromNeon(playlistId) {
+            setPlaylistStatus("Rebuilding queue from Neon...");
+
+            try {
+                const data = await apiFetch(`/api/playlists/${playlistId}`);
+                const playlist = data.playlist;
+                resetQueue();
+
+                for (const savedTrack of playlist.tracks) {
+                    await importArchiveTrack({
+                        identifier: savedTrack.archive_identifier,
+                        title: savedTrack.archive_title || savedTrack.title,
+                        creator: savedTrack.archive_creator || savedTrack.artist,
+                        collection: savedTrack.archive_collection || savedTrack.album
+                    }, { announce: false });
+                }
+
+                playlistNameInputEl.value = playlist.name;
+                setPlaylistStatus(`Loaded "${playlist.name}" from Neon.`);
+                showToast(`Loaded "${playlist.name}" from Neon.`);
+            } catch (error) {
+                setPlaylistStatus(error.message || "Could not load that playlist.");
+            }
+        }
+
         function renderPlaylist() {
             const trackButtons = state.tracks.map((track, index) => {
                 const button = document.createElement("button");
@@ -2276,7 +2649,12 @@
                 duration,
                 url: null,
                 artworkUrl: null,
-                artworkIsObjectUrl: false
+                artworkIsObjectUrl: false,
+                sourceType: "local",
+                archiveIdentifier: null,
+                archiveTitle: null,
+                archiveCreator: null,
+                archiveCollection: null
             };
         }
 
@@ -2284,6 +2662,7 @@
             const audioFiles = [...fileList].filter((file) => file.type.startsWith("audio/"));
 
             if (!audioFiles.length) {
+                setDeviceAccessStatus("No supported audio files were selected. Choose MP3, WAV, OGG, M4A, or a folder that contains audio.");
                 return;
             }
 
@@ -2302,6 +2681,7 @@
             state.tracks.push(...newTracks);
             updateQueueMeta();
             renderPlaylist();
+            setDeviceAccessStatus(`Imported ${newTracks.length} track${newTracks.length === 1 ? "" : "s"} from your device. Files remain local to this browser session.`);
 
             if (shouldAutoplayFirstTrack) {
                 loadTrack(0, false);
@@ -2311,6 +2691,11 @@
         audioInput.addEventListener("change", (event) => {
             handleFiles(event.target.files);
             audioInput.value = "";
+        });
+
+        folderInput.addEventListener("change", (event) => {
+            handleFiles(event.target.files);
+            folderInput.value = "";
         });
 
         pageTabsEls.forEach((button) => {
@@ -2340,24 +2725,11 @@
             repeatBtnEl.classList.toggle("active", state.isRepeat);
         });
 
-        clearBtnEl.addEventListener("click", () => {
-            state.tracks.forEach((track) => {
-                if (track.url) {
-                    URL.revokeObjectURL(track.url);
-                }
-
-                if (track.artworkUrl && track.artworkIsObjectUrl) {
-                    URL.revokeObjectURL(track.artworkUrl);
-                }
-            });
-
-            state.tracks = [];
-            state.currentIndex = -1;
-            audio.removeAttribute("src");
-            audio.load();
-            updateQueueMeta();
-            renderPlaylist();
+        themeSelectEl.addEventListener("change", () => {
+            applyTheme(themeSelectEl.value);
         });
+
+        clearBtnEl.addEventListener("click", resetQueue);
 
         searchFormEl.addEventListener("submit", (event) => {
             event.preventDefault();
@@ -2397,6 +2769,31 @@
         searchResultsEl.addEventListener("click", handleResultAction);
         latestResultsEl.addEventListener("click", handleResultAction);
         refreshLatestBtnEl.addEventListener("click", fetchLatestArchiveMusic);
+        savePlaylistBtnEl.addEventListener("click", savePlaylistToNeon);
+        refreshPlaylistsBtnEl.addEventListener("click", fetchSavedPlaylists);
+        savedPlaylistsEl.addEventListener("click", (event) => {
+            const button = event.target.closest("button[data-playlist-id]");
+            if (!button) {
+                return;
+            }
+
+            loadPlaylistFromNeon(button.dataset.playlistId);
+        });
+        deviceDropzoneEl.addEventListener("click", () => {
+            audioInput.click();
+        });
+        deviceDropzoneEl.addEventListener("dragover", (event) => {
+            event.preventDefault();
+            deviceDropzoneEl.classList.add("active");
+        });
+        deviceDropzoneEl.addEventListener("dragleave", () => {
+            deviceDropzoneEl.classList.remove("active");
+        });
+        deviceDropzoneEl.addEventListener("drop", (event) => {
+            event.preventDefault();
+            deviceDropzoneEl.classList.remove("active");
+            handleFiles(event.dataTransfer?.files || []);
+        });
 
         volumeBarEl.addEventListener("input", () => {
             audio.volume = Number(volumeBarEl.value) / 100;
@@ -2455,6 +2852,7 @@
         });
 
         audio.volume = 0.8;
+        applyTheme(localStorage.getItem("musicall-theme") || "bluewave");
         setActivePage("player");
         setPlayingVisuals(false);
         renderGenreChips();
@@ -2462,14 +2860,7 @@
         renderDownloads();
         renderPlaylist();
         fetchLatestArchiveMusic();
-
-        if ("serviceWorker" in navigator) {
-            window.addEventListener("load", () => {
-                navigator.serviceWorker.register("./sw.js").catch(() => {
-                    // Ignore registration failures and keep the app usable in-browser.
-                });
-            });
-        }
+        fetchSavedPlaylists();
     </script>
 </body>
 </html>
